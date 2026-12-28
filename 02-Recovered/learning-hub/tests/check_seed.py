@@ -36,8 +36,9 @@ assert len(solved) == 248, f'Expected 248 solved questions, got {len(solved)}'
 assert len(unanswered) == 25, f'Expected 25 unanswered XSTK questions, got {len(unanswered)}'
 assert all(q['id'].startswith('eos-xstk-') for q in unanswered)
 
-# Zero raw <details> tags remaining in question prompts
+# No orphan opening or closing <details> tags in question prompts
 assert all('<details' not in (q.get('prompt') or '').lower() for q in questions)
+assert all('</details>' not in (q.get('prompt') or '').lower() for q in questions)
 
 # Boundary checks: handbook not appended to W1; Group 10 not merged into mat-g01
 lmap = {l['id']: l for l in lessons}
