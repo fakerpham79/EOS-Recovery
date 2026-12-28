@@ -1515,7 +1515,7 @@
     },
     {
       "id": "eos-xstk-w01-q17",
-      "prompt": "Câu 6: không đủ. Chuyển từ câu hỏi về mối liên hệ sang câu hỏi nhân quả đòi hỏi thay đổi *cách tạo ra dữ liệu*, chẳng hạn chủ động điều chỉnh nhiệt độ phòng theo một kế hoạch so sánh được. Đổi tên cột hay thêm cột không làm dữ liệu quan sát trở thành dữ liệu thí nghiệm.\n</details>",
+      "prompt": "Câu 6: không đủ. Chuyển từ câu hỏi về mối liên hệ sang câu hỏi nhân quả đòi hỏi thay đổi *cách tạo ra dữ liệu*, chẳng hạn chủ động điều chỉnh nhiệt độ phòng theo một kế hoạch so sánh được. Đổi tên cột hay thêm cột không làm dữ liệu quan sát trở thành dữ liệu thí nghiệm.\n",
       "solution": "",
       "type": "written",
       "lessonId": "mat1052-week-01"
@@ -1718,7 +1718,7 @@
     },
     {
       "id": "eos-xstk-w02-q25",
-      "prompt": "Ví dụ 9, 9, 10, 10, 10, 11, −100: có 6/7 giá trị trong [9, 11], trung bình $-41/7 \\approx -5{,}86$, trung vị 10. Một quan sát cực đoan kéo trung bình ra khỏi cụm chính, tới chỗ không có quan sát nào. Để mô tả giá trị điển hình, dùng trung vị và IQR kèm dot plot; đồng thời kiểm tra xem −100 là gì.\n</details>",
+      "prompt": "Ví dụ 9, 9, 10, 10, 10, 11, −100: có 6/7 giá trị trong [9, 11], trung bình $-41/7 \\approx -5{,}86$, trung vị 10. Một quan sát cực đoan kéo trung bình ra khỏi cụm chính, tới chỗ không có quan sát nào. Để mô tả giá trị điển hình, dùng trung vị và IQR kèm dot plot; đồng thời kiểm tra xem −100 là gì.\n",
       "solution": "",
       "type": "written",
       "lessonId": "mat1052-week-02"
@@ -2124,7 +2124,7 @@
     },
     {
       "id": "eos-xstk-w05-q05",
-      "prompt": "Câu 2 và câu 3 khác nhau. Câu 3 còn cho phép **đúng một** máy gặp sự cố; câu 2 thì không.\n\n</details>",
+      "prompt": "Câu 2 và câu 3 khác nhau. Câu 3 còn cho phép **đúng một** máy gặp sự cố; câu 2 thì không.\n\n",
       "solution": "",
       "type": "written",
       "lessonId": "mat1052-week-05"
@@ -2558,7 +2558,7 @@
     },
     {
       "id": "eos-xstk-w07-q26",
-      "prompt": "Câu 3 và 5 cùng khoảng nhưng SD của trung bình khác nhau. Câu 4 dùng phân phối của **từng** sinh viên, nên không thể thay bằng phân phối chuẩn của trung bình. Câu 2 nằm ở đuôi xa ($z=-4$): CLT cho một xấp xỉ như đề yêu cầu, nhưng độ chính xác tương đối ở đuôi có thể thấp; không gọi đó là xác suất chính xác.\n\n</details>\n\nÔ dưới dùng mô hình mũ cho câu 1 và 4, mô hình chuẩn xấp xỉ cho câu 2, 3, 5. Kiểm tra `scale` theo **đại lượng đang hỏi** (một sinh viên, tổng hay trung bình) trước khi chạy.\n\n---\n\n```python\nkhoang_cach = stats.expon(scale=5)\ndap_an9 = {\n    \"1. Một người >10 km (chính xác)\":khoang_cach.sf(10),\n    \"2. Tổng100 ≤300 km (CLT)\":stats.norm.cdf(300,loc=500,scale=50),\n    \"3. TB100 trong (4.9,5.2) (CLT)\":stats.norm.cdf(5.2,loc=5,scale=0.5)-stats.norm.cdf(4.9,loc=5,scale=0.5),\n    \"4. Một người trong (4.9,5.2) (chính xác)\":khoang_cach.cdf(5.2)-khoang_cach.cdf(4.9),\n    \"5. TB36 trong (4.9,5.2) (CLT)\":stats.norm.cdf(5.2,loc=5,scale=5/6)-stats.norm.cdf(4.9,loc=5,scale=5/6)\n}\ndisplay(pd.Series(dap_an9,name=\"Xác suất\"))\n```",
+      "prompt": "Câu 3 và 5 cùng khoảng nhưng SD của trung bình khác nhau. Câu 4 dùng phân phối của **từng** sinh viên, nên không thể thay bằng phân phối chuẩn của trung bình. Câu 2 nằm ở đuôi xa ($z=-4$): CLT cho một xấp xỉ như đề yêu cầu, nhưng độ chính xác tương đối ở đuôi có thể thấp; không gọi đó là xác suất chính xác.\n\n\n\nÔ dưới dùng mô hình mũ cho câu 1 và 4, mô hình chuẩn xấp xỉ cho câu 2, 3, 5. Kiểm tra `scale` theo **đại lượng đang hỏi** (một sinh viên, tổng hay trung bình) trước khi chạy.\n\n---\n\n```python\nkhoang_cach = stats.expon(scale=5)\ndap_an9 = {\n    \"1. Một người >10 km (chính xác)\":khoang_cach.sf(10),\n    \"2. Tổng100 ≤300 km (CLT)\":stats.norm.cdf(300,loc=500,scale=50),\n    \"3. TB100 trong (4.9,5.2) (CLT)\":stats.norm.cdf(5.2,loc=5,scale=0.5)-stats.norm.cdf(4.9,loc=5,scale=0.5),\n    \"4. Một người trong (4.9,5.2) (chính xác)\":khoang_cach.cdf(5.2)-khoang_cach.cdf(4.9),\n    \"5. TB36 trong (4.9,5.2) (CLT)\":stats.norm.cdf(5.2,loc=5,scale=5/6)-stats.norm.cdf(4.9,loc=5,scale=5/6)\n}\ndisplay(pd.Series(dap_an9,name=\"Xác suất\"))\n```",
       "solution": "",
       "type": "written",
       "lessonId": "mat1052-week-07"
