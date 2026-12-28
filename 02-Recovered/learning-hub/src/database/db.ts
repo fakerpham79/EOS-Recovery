@@ -107,8 +107,8 @@ export async function seedDatabase(targetDb: LearningDB = db, injectedData?: Hub
 
   const data: HubData =
     injectedData ??
-    (await fetch('/data/seed.json').then(r => {
-      if (!r.ok) throw new Error('Không tải được dữ liệu khởi tạo (/data/seed.json).');
+    (await fetch(`${import.meta.env.BASE_URL}data/seed.json`).then(r => {
+      if (!r.ok) throw new Error('Không tải được dữ liệu khởi tạo (data/seed.json).');
       return r.json();
     }));
 
