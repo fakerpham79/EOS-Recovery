@@ -1,0 +1,5 @@
+﻿LMS source: 02-Recovered/learning-hub
+Additional data: 04-Project/completed/completed.json
+The completed.json file is supplied separately under completed/.
+Please inspect LaTeX, Markdown, JSON escaping, import/data integration,
+and KaTeX rendering. Do not modify or rewrite source data.
