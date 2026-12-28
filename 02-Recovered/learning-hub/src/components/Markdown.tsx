@@ -129,7 +129,7 @@ function SafeImage({ src, alt }: { src?: string; alt?: string }) {
   );
 }
 
-function MarkdownChunk({ content, enableAnchors }: { content: string; enableAnchors?: boolean }) {
+function MarkdownChunk({ content, enableAnchors, inline = false }: { content: string; enableAnchors?: boolean; inline?: boolean }) {
   const processed = React.useMemo(() => preprocessMarkdown(content), [content]);
 
   return (
@@ -137,6 +137,7 @@ function MarkdownChunk({ content, enableAnchors }: { content: string; enableAnch
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[rehypeKatex]}
       components={{
+        ...(inline ? { p: ({ children }) => <>{children}</> } : {}),
         img: ({ src, alt }) => <SafeImage src={src} alt={alt} />,
         a: ({ href, children }) => {
           const isExternal = href?.startsWith('http');
@@ -184,7 +185,7 @@ export function Markdown({
       {segments.map((seg, i) =>
         seg.kind === 'details' ? (
           <details className="md-details" key={i}>
-            <summary>{seg.summary}</summary>
+            <summary><MarkdownChunk content={seg.summary} inline /></summary>
             <div className="md-details-body">
               <MarkdownChunk content={seg.content} />
             </div>
