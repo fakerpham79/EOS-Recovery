@@ -1,0 +1,68 @@
+name: Build and deploy Learning Hub
+
+on:
+  push:
+    branches:
+      - main
+      - fix/markdown-summary-katex
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 02-Recovered/learning-hub/package-lock.json
+
+      - name: Install dependencies
+        working-directory: 02-Recovered/learning-hub
+        run: npm ci
+
+      - name: Run unit tests
+        working-directory: 02-Recovered/learning-hub
+        run: npm test
+
+      - name: Validate recovered seed data
+        working-directory: 02-Recovered/learning-hub
+        run: npm run test:seed
+
+      - name: Build website
+        working-directory: 02-Recovered/learning-hub
+        run: npm run build
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 02-Recovered/learning-hub/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
