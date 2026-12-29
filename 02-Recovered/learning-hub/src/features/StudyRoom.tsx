@@ -518,15 +518,20 @@ export function LessonPage() {
             </p>
 
             {lesson.summary && lesson.summary.trim() && (
-              <details
-                className="md-details mt-5"
-                open={lesson.rawMarkdown.length < 1000}
-              >
-                <summary>Tóm tắt công thức & trọng tâm bài học</summary>
-                <div className="md-details-body max-h-[520px] overflow-y-auto">
-                  <Markdown>{lesson.summary}</Markdown>
+              <section className="formula-focus mt-6 overflow-hidden rounded-2xl border border-cyan-400/35 bg-[linear-gradient(145deg,rgba(8,47,73,0.72),rgba(10,25,42,0.92))] shadow-[0_12px_40px_rgba(8,145,178,0.08)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-300/15 px-5 py-3 sm:px-6">
+                  <div>
+                    <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-cyan-300">Tra cứu nhanh · Ưu tiên</div>
+                    <h2 className="mt-1 text-base font-extrabold text-slate-50 sm:text-lg">Công thức trọng tâm</h2>
+                  </div>
+                  <span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-bold text-cyan-200">Luôn hiển thị</span>
                 </div>
-              </details>
+                <div className="px-5 py-4 sm:px-6 sm:py-5">
+                  <div className="markdown text-[1.02rem] leading-[1.9] text-slate-100 [&_.katex]:text-[1.08em] [&_.katex-display]:my-5 [&_.katex-display]:rounded-xl [&_.katex-display]:bg-slate-950/35 [&_.katex-display]:px-3 [&_.katex-display]:py-3">
+                    <Markdown>{lesson.summary}</Markdown>
+                  </div>
+                </div>
+              </section>
             )}
 
             {lesson.rawMarkdown.length < 400 && (
