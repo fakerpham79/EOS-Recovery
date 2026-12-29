@@ -9,7 +9,7 @@ describe('Markdown collapsible summaries', () => {
       <Markdown>{'<details><summary>Đáp án $x^2 + 1$</summary>Phần thân $y=2$.</details>'}</Markdown>,
     );
 
-    const summary = html.match(/<summary>([\\s\\S]*?)<\\/summary>/)?.[1] ?? '';
+    const summary = html.match(/<summary>([\s\S]*?)<\/summary>/)?.[1] ?? '';
     expect(summary).toContain('katex');
     expect(summary).not.toContain('$x^2 + 1$');
     expect(html).toContain('katex');
