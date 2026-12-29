@@ -105,6 +105,35 @@ export function Dashboard() {
         }
       />
 
+      {/* Formula-first course shortcuts */}
+      <section className="ocean-panel mb-6 p-5 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-cyan-300">Bắt đầu tra cứu</div>
+            <h2 className="mt-1 text-xl font-extrabold text-slate-50">Công thức theo môn học</h2>
+            <p className="mt-1 text-xs text-slate-400">Chọn môn và nhóm kiến thức để mở bảng công thức, phần giải thích nằm phía sau.</p>
+          </div>
+          <Link to="/courses" className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:text-cyan-100">
+            Tất cả chủ đề <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {courses.map(course => {
+            const cGroups = groups.filter(g => g.courseId === course.id);
+            return (
+              <Link key={course.id} to={`/courses/${course.id}`} className="rounded-xl border border-cyan-400/20 bg-slate-950/35 p-4 transition hover:border-cyan-300/45 hover:bg-cyan-500/8">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">{course.shortName}</span>
+                  <BookOpen size={16} className="text-cyan-300" />
+                </div>
+                <div className="mt-2 text-sm font-bold text-slate-50">{course.name}</div>
+                <div className="mt-1 text-[11px] text-slate-400">{cGroups.length} nhóm công thức · {lessons.filter(l => l.courseId === course.id).length} bài tham khảo</div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Primary stats grid */}
       <section className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <StatCard
