@@ -421,9 +421,9 @@ export function CourseDetail() {
               {isOpen && (
                 <div className="border-t border-[var(--line)] bg-[#0b1725]/70 px-4 pb-4 pt-3 sm:pl-16 sm:pr-5">
                   {group.overviewMarkdown && (
-                    <details className="md-details mb-3">
-                      <summary>Tóm tắt công thức & trọng tâm nhóm</summary>
-                      <div className="md-details-body max-h-[380px] overflow-y-auto">
+                    <details className="md-details mb-4" open>
+                      <summary className="!bg-cyan-500/12 !px-4 !py-3 !text-sm !font-extrabold !text-cyan-200">Công thức trọng tâm của nhóm</summary>
+                      <div className="md-details-body max-h-[520px] overflow-y-auto !px-4 !py-4">
                         <Markdown>{group.overviewMarkdown}</Markdown>
                       </div>
                     </details>
